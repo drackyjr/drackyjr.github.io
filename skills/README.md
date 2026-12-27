@@ -1,24 +1,26 @@
 # DrackyJr Skills
 
-Custom skills authored by DrackyJr. The source files and downloadable packages are kept in this directory.
+This directory contains the Skills page content and the original source bundle supplied by DrackyJr.
 
 ## Tech Documentary Editor
 
-Edits technical explainers, research videos and technical news into documentary-style videos. Uses the supplied voiceover and footage, mandatory 2.5D layered elements, paper-cutout scenes and animated explainers. The defined workflow is CPU-only.
+Edits technical explainers, research videos and technical news into documentary-style videos from the user's voice recording and supplied footage. Requires the user's layered 2.5D elements, uses paper-cutout scenes and animated explanations, converts scrolling references into useful still captures, and specifies a CPU-only workflow.
 
-- [Read the full skill instructions](tech-documentary-editor/SKILL.md)
-- [Download the original Markdown file](tech-documentary-editor/SKILL.md)
+Source filename in the original bundle: `2point5D edinting.md`.
 
 ## ProofLoop
 
-Evidence-gated, test-first coding workflow. It locks runnable checks before implementation and requires passing proof before work is marked complete. The package includes the Python CLI and tests.
-
-- [Download the original .skill package](downloads/proofloop.skill)
+An evidence-gated, test-first coding workflow. It defines runnable checks before implementation, locks those checks and protected tests, then requires the checks to pass before work is reported as complete. The original package includes its Python CLI and tests.
 
 ## Storyteller Voiceover
 
-Script-aligned voiceover editing workflow for cleaning pauses and noise, planning cuts, processing voice, optionally mixing supplied background music, and verifying the final audio. The package includes its supporting Python scripts.
+A script-aligned voiceover workflow for editing a recording against its script. It covers pause and noise cleanup, cut planning, optional reference-style measurement, supplied-music mixing and final verification. The original package includes supporting Python scripts.
 
-- [Download the original .skill package](downloads/storyteller-voiceover.skill)
+## Original files
 
-All package files are preserved in their original formats.
+[Download the complete original SKILLS.zip bundle](downloads/SKILLS.zip). It preserves all three source items and their original formats:
+- `2point5D edinting.md`
+- `proofloop.skill`
+- `storyteller-voiceover.skill`
+
+The bundle is not unpacked or rewritten; original filenames and package contents are retained.
