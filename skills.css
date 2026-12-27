@@ -23,3 +23,5 @@
 @media(max-width:900px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.skills-hero{margin:35px auto 28px}.skills-grid{grid-template-columns:1fr;gap:16px}.skill-card{min-height:0;padding:22px}.skill-meta{margin-bottom:21px}.skills-page header .logo{font-size:1.25em}.skills-page header .logo img{height:32px}.skills-page .nav-links{gap:12px}.skills-page .nav-links a{font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){.skill-card,.skill-button{transition:none}.skill-card:hover{transform:none}}
+/* Primary download link on the Skills landing section. */
+.bundle-download{display:table;margin:22px auto 0;}
