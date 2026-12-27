@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Custom AI skills and workflows created by DrackyJr. Explore technical video editing, test-first development, and storyteller voiceover tools.">
+  <title>Skills | Dracky Blogs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="skills.css?v=1">
+  <link rel="icon" href="assets/favicon.ico">
+</head>
+<body class="skills-page">
+  <div id="background-overlay"></div>
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png" alt="Dracky Blogs logo">
+        <span>Dracky Blogs</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="about-link">Blogs</a>
+        <a href="skills.html" class="about-link" aria-current="page">Skills</a>
+        <a href="about.html" class="about-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="skills-hero">
+      <p class="skills-eyebrow">DRACKYJR / CUSTOM TOOLKIT</p>
+      <h1 class="page-title">Skills</h1>
+      <p class="skills-intro">A collection of custom skills and workflows I have built for technical video production, reliable development, and voiceover editing.</p>
+    </section>
+
+    <section class="skills-grid" aria-label="Custom skills">
+      <article class="skill-card">
+        <div class="skill-meta"><span>SKILL_01</span><span>VIDEO PRODUCTION</span></div>
+        <h2>Tech Documentary Editor</h2>
+        <p>Turns technical explainers, research, and news into documentary-style videos from a voiceover and supplied footage. Uses layered 2.5D elements, paper-cutout scenes, animated explanations, evidence-led captures, and a CPU-only workflow.</p>
+        <div class="skill-tags"><span>2.5D Editing</span><span>Paper-cutout</span><span>Motion Graphics</span><span>CPU-only</span></div>
+        <div class="skill-actions">
+          <a href="skills/tech-documentary-editor/SKILL.md" class="skill-button">View skill ↗</a>
+          <a href="skills/tech-documentary-editor/SKILL.md" class="skill-button secondary" download="Tech-Documentary-Editor-SKILL.md">Download MD ↓</a>
+        </div>
+      </article>
+
+      <article class="skill-card">
+        <div class="skill-meta"><span>SKILL_02</span><span>DEVELOPER WORKFLOW</span></div>
+        <h2>ProofLoop</h2>
+        <p>A test-first coding workflow that defines and locks runnable checks before implementation, then requires passing evidence before a task can be marked complete. Includes a Python CLI and tests.</p>
+        <div class="skill-tags"><span>Python</span><span>Test-first</span><span>Verification</span><span>Evidence-gated</span></div>
+        <div class="skill-actions">
+          <a href="skills/proofloop/SKILL.md" class="skill-button">View skill ↗</a>
+          <a href="skills/downloads/proofloop.skill.b64" class="skill-button secondary" data-skill-download="proofloop">Download .skill ↓</a>
+        </div>
+      </article>
+
+      <article class="skill-card">
+        <div class="skill-meta"><span>SKILL_03</span><span>AUDIO PRODUCTION</span></div>
+        <h2>Storyteller Voiceover</h2>
+        <p>Turns a raw recording and script into a polished voiceover using script-aligned cuts, pause and noise cleanup, voice processing, optional supplied-music mixing, and final audio verification.</p>
+        <div class="skill-tags"><span>Voice Editing</span><span>Audio Processing</span><span>FFmpeg</span><span>Music Mix</span></div>
+        <div class="skill-actions">
+          <a href="skills/storyteller-voiceover/SKILL.md" class="skill-button">View skill ↗</a>
+          <a href="skills/downloads/storyteller-voiceover.skill.b64" class="skill-button secondary" data-skill-download="storyteller-voiceover">Download .skill ↓</a>
+        </div>
+      </article>
+    </section>
+
+    <p class="skills-footer-note">Browse the <a href="https://github.com/drackyjr/drackyjr.github.io/tree/main/skills">complete skill source on GitHub ↗</a>.</p>
+  </main>
+
+  <footer><div class="container"><p>&copy; 2026 Drackyjr. All rights reserved.</p></div></footer>
+  <script>
+    document.querySelectorAll("[data-skill-download]").forEach(link => {
+      link.addEventListener("click", async event => {
+        event.preventDefault();
+        const slug = link.dataset.skillDownload;
+        const original = link.textContent;
+        link.textContent = "Preparing...";
+        try {
+          const response = await fetch(link.href);
+          if (!response.ok) throw new Error("Unable to fetch skill package");
+          const encoded = (await response.text()).replace(/\\s/g, "");
+          const binary = atob(encoded);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+          const objectUrl = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+          const anchor = document.createElement("a");
+          anchor.href = objectUrl;
+          anchor.download = slug + ".skill";
+          document.body.appendChild(anchor);
+          anchor.click();
+          anchor.remove();
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        } catch (error) {
+          alert("The skill download could not be prepared. Please try again.");
+        } finally {
+          link.textContent = original;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
